@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Schema Studio · Из JSON в схему Zod</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="logo"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3H7V10L4 12 7 14V21H9 M15 3H17V10L20 12 17 14V21H15" /></svg></span
+          >Schema Studio
+        </div>
+        <small>Локальный режим</small>
+      </header>
+      <h1>Из JSON в схему Zod</h1>
+      <p>Соберите схему по примерам, проверьте второй документ и скачайте TypeScript.</p>
+      <div id="alert" role="alert"></div>
+      <div class="pair">
+        <section>
+          <div class="line">
+            <h2>Образец JSON</h2>
+            <label><input type="checkbox" checked id="strict" />Запретить лишние поля</label>
+          </div>
+          <textarea rows="8" id="sample" aria-label="Образец JSON" spellcheck="false"></textarea>
+          <h3>Документ для проверки</h3>
+          <textarea rows="4" id="other" aria-label="Проверяемый JSON" spellcheck="false"></textarea>
+          <div id="status" role="status"></div>
+        </section>
+        <section>
+          <div class="line">
+            <h2>Схема Zod 4</h2>
+            <button id="save">Скачать .ts</button>
+          </div>
+          <textarea aria-label="TypeScript" id="code" readonly rows="16"></textarea
+          ><small
+            >Обновляется при вводе. Поля, которых нет в части примеров, становятся
+            необязательными.</small
+          >
+        </section>
+      </div>
+
+      <footer>
+        <span>На базе <a href="https://github.com/colinhacks/zod">colinhacks/zod</a></span
+        ><a href="https://github.com/mirikk007/zod-schema-studio">Код и инструкция ↗</a>
+      </footer>
+    </main>
+    <script src="vendor/zod.js"></script>
+    <script src="extension.js"></script>
+    <script src="helpers.js"></script>
+  </body>
+</html>
